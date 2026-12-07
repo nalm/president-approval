@@ -4666,6 +4666,36 @@
       "sourceUrl": "https://www.nesdc.go.kr/portal/bbs/B0000005/view.do?nttId=19648&menuNo=200467",
       "nesdcId": "17385",
       "note": "여론조사꽃 자체 정례조사 제179차 ARS. 응답률 1.8%. 여심위 결과표(2026-11-28 작성) — 대통령 국정운영 평가 '잘하고 있다'(매우 23.7+잘하는 편 13.7)/'잘 못하고 있다' 62.2%(잘 못하는 편 14.7+매우 47.5), 모름 0.4%. 공표 2026-11-30 06시 유튜브 '김어준의 겸손은 힘들다 뉴스공장'"
+    },
+    {
+      "pollster": "flower_cati",
+      "start": "2026-12-04",
+      "end": "2026-12-05",
+      "released": "2026-12-07",
+      "moe": 3.1,
+      "sourceType": "news",
+      "sourceUrl": "http://www.seogwipo.tv/news/articleView.html?idxno=15234",
+      "approve": 43.5,
+      "disapprove": 55.8,
+      "n": 1005,
+      "method": "전화면접(CATI), 무선전화면접 100%, 통신3사 가상번호",
+      "nesdcId": "17395",
+      "note": "여론조사꽃 자체 정례조사 제187차 전화면접. 응답률 9.7%. 서귀포방송 보도(2026-12-07, 여론조사꽃 보도자료 전재). 여심위 결과표 첨부는 12/8 06시 이후 공개 예정이라 공개되면 nesdc로 교체. 공표 2026-12-07 06시 유튜브 뉴스공장"
+    },
+    {
+      "pollster": "flower_ars",
+      "start": "2026-12-04",
+      "end": "2026-12-05",
+      "released": "2026-12-07",
+      "moe": 3.1,
+      "sourceType": "news",
+      "sourceUrl": "http://www.seogwipo.tv/news/articleView.html?idxno=15234",
+      "approve": 37.9,
+      "disapprove": 61.1,
+      "n": 1003,
+      "method": "무선 ARS(자동응답), 무선 RDD 100%",
+      "nesdcId": "17394",
+      "note": "여론조사꽃 자체 정례조사 제180차 ARS. 응답률 2.3%. 서귀포방송 보도(2026-12-07, 여론조사꽃 보도자료 전재). 여심위 결과표 첨부는 12/8 06시 이후 공개 예정이라 공개되면 nesdc로 교체. 공표 2026-12-07 06시 유튜브 뉴스공장"
     }
   ]
 }
