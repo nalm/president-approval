@@ -53,7 +53,6 @@
   <p class="foot">모든 수치는 각 조사기관의 공개 결과표 또는 중앙선거여론조사심의위원회(NESDC) 등록 자료로 확인한 값만 싣습니다. 원자료 확인이 어려운 경우에 한해 의뢰 언론사 보도를 근거로 표시하며, 각 점의 툴팁에 출처 유형을 밝힙니다. 조사 개요·표본·응답률 등 자세한 사항은 <a href="https://www.nesdc.go.kr/portal/bbs/B0000005/list.do?menuNo=200467" target="_blank" rel="noopener">중앙선거여론조사심의위원회 홈페이지(nesdc.go.kr)</a>를 참조하세요.</p>
 </main>
 <script src="app.js" defer></script>
-<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "29a1fc1b07294481bfa4fdfd0d44d486"}'></script><!-- End Cloudflare Web Analytics -->
 <script>
 (() => {
   const publicUrl = new URL('https://minsim.nalm.info/');
@@ -67,19 +66,61 @@
   let started = false;
   try { allowed = localStorage.getItem(preference) === 'yes'; } catch { /* Session only. */ }
 
+  // Cloudflare counts public entries independently of the optional Google tag.
+  const cfPreference = preference + ':cloudflare';
+  let cfAllowed = false;
+  try {
+    const prior = localStorage.getItem(cfPreference);
+    cfAllowed = prior === 'yes' || (prior === null && [null, 'yes'].includes(localStorage.getItem(preference)));
+  } catch { /* Do not override an unreadable opt-out. */ }
+  if (cfAllowed) {
+    if (!location.search && !location.hash && window.top === window &&
+        !window.__nalmCounted && !document.prerendering && typeof fetch === 'function') {
+      window.__nalmCounted = true;
+      let visit = 1;
+      try {
+        if (document.referrer && new URL(document.referrer).hostname === location.hostname) visit = 0;
+      } catch {}
+      try {
+        fetch('https://nalm-work-stats.nalm.workers.dev/collect', {
+          method: 'POST', credentials: 'omit', mode: 'cors', redirect: 'error',
+          referrerPolicy: 'no-referrer', keepalive: true, cache: 'no-store',
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify({s: 'minsim', v: visit})
+        }).catch(() => {});
+      } catch {}
+    }
+  }
+
   const settings = document.createElement('details');
   settings.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:1000;max-width:min(19rem,calc(100vw - 16px));background:#fff;color:#202124;border:1px solid #c5c8cd;border-radius:6px;padding:4px 7px;font:12px/1.5 system-ui,sans-serif;box-shadow:0 1px 4px #0002;text-align:left';
   const label = document.createElement('summary');
   label.textContent = '방문 통계';
   const explanation = document.createElement('p');
-  explanation.textContent = '허용하면 Google Analytics가 쿠키를 사용해 이 작업의 방문을 집계합니다. 아래에서 언제든 끌 수 있습니다.';
+  explanation.textContent = 'Cloudflare는 분석 쿠키 없이 공개 화면의 방문 수를 집계합니다. Google은 허용할 때만 분석 쿠키를 사용합니다.';
   const toggle = document.createElement('button');
   toggle.type = 'button';
-  settings.append(label, explanation, toggle);
+  const cfToggle = document.createElement('button');
+  cfToggle.type = 'button';
+  const cfStatus = document.createElement('span');
+  cfStatus.setAttribute('role', 'status');
+  function updateCf() {
+    cfToggle.textContent = cfAllowed ? 'Cloudflare 통계 끄기' : 'Cloudflare 통계 켜기';
+  }
+  cfToggle.addEventListener('click', () => {
+    try {
+      localStorage.setItem(cfPreference, cfAllowed ? 'no' : 'yes');
+      cfAllowed = !cfAllowed;
+      cfStatus.textContent = ' 다음 방문부터 적용됩니다.';
+      updateCf();
+    } catch { cfStatus.textContent = ' 저장하지 못했습니다. 브라우저의 저장 설정을 확인해 주세요.'; }
+  });
+  updateCf();
+  settings.append(label, explanation, cfToggle, toggle, cfStatus);
   document.body.append(settings);
 
   function update() {
-    toggle.textContent = allowed ? '방문 통계 끄기' : '방문 통계 허용';
+    toggle.textContent = allowed ? 'Google 통계 끄기' : 'Google 통계 허용';
     window[disabled] = !allowed;
     if (!allowed || started) return;
     started = true;
@@ -109,6 +150,7 @@
 
   toggle.addEventListener('click', () => {
     allowed = !allowed;
+    try { if (localStorage.getItem(cfPreference) === null) localStorage.setItem(cfPreference, cfAllowed ? 'yes' : 'no'); } catch { /* Keep the existing choice. */ }
     try { localStorage.setItem(preference, allowed ? 'yes' : 'no'); } catch { /* Session only. */ }
     update();
     settings.open = false;
