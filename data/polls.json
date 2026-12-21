@@ -2562,10 +2562,10 @@
       "n": 2528,
       "method": "무선 ARS(RDD)",
       "moe": 1.9,
-      "sourceUrl": "https://www.asiae.co.kr/article/2026110722202939868",
-      "sourceType": "news",
+      "sourceUrl": "http://allresearch.kr/korea/uploadfiles/poll/photo/14983/17345.pdf",
+      "sourceType": "primary",
       "nesdcId": null,
-      "note": "아시아경제 의뢰. 아시아경제(의뢰처) 보도(2026-11-09 06시). 응답률 3.0%. 리얼미터 PDF 미확인. 같은 주 정당지지도 조사 NESDC 등록번호 17345 (국정수행 평가 조사는 별도 표본, 미등록)"
+      "note": "아시아경제 의뢰. 리얼미터 주간통계표 PDF(1차 자료, 여론조사 자료 보관 사이트 allresearch.kr 게시본) — 전체 긍정(매우 25.4+잘하는 편 10.6) 35.9%/부정(잘못하는 편 9.3+매우 51.3) 60.6%, 잘 모름 3.4%. 응답률 3.0%. 같은 주 정당지지도 조사(11/5~6, n=1,006, NESDC 등록번호 17345)는 별도 표본"
     },
     {
       "pollster": "realmeter",
@@ -2577,10 +2577,10 @@
       "n": 2512,
       "method": "무선 ARS(RDD)",
       "moe": 2,
-      "sourceUrl": "https://www.asiae.co.kr/article/2026111509162718763",
-      "sourceType": "news",
+      "sourceUrl": "http://allresearch.kr/korea/uploadfiles/poll/photo/14994/17355.pdf",
+      "sourceType": "primary",
       "nesdcId": null,
-      "note": "아시아경제 의뢰. 아시아경제(의뢰처) 보도(2026-11-16 06시). 응답률 3.7%. 리얼미터 PDF 미확인. 같은 주 정당지지도 조사(11/12~13, n=1,004)는 별도 표본"
+      "note": "아시아경제 의뢰. 리얼미터 주간통계표 PDF(1차 자료, 여론조사 자료 보관 사이트 allresearch.kr 게시본) — 전체 긍정(매우 23.9+잘하는 편 12.5) 36.4%/부정(잘못하는 편 10.8+매우 50.1) 60.9%, 잘 모름 2.7%. 응답률 3.7%. 같은 주 정당지지도 조사(11/12~13, n=1,004, NESDC 등록번호 17355)는 별도 표본"
     },
     {
       "pollster": "realmeter",
@@ -2592,10 +2592,10 @@
       "n": 2514,
       "method": "무선 ARS(RDD)",
       "moe": 2,
-      "sourceUrl": "https://view.asiae.co.kr/article/2026112202134477083",
-      "sourceType": "news",
+      "sourceUrl": "http://allresearch.kr/korea/uploadfiles/poll/photo/15008/17371.pdf",
+      "sourceType": "primary",
       "nesdcId": null,
-      "note": "아시아경제 의뢰. 아시아경제(의뢰처) 보도(2026-11-23 06시). 응답률 2.9%. 리얼미터 PDF 미확인. 같은 주 정당지지도 조사는 별도 표본"
+      "note": "아시아경제 의뢰. 리얼미터 주간통계표 PDF(1차 자료, 여론조사 자료 보관 사이트 allresearch.kr 게시본) — 전체 긍정(매우 25.6+잘하는 편 11.7) 37.3%/부정(잘못하는 편 9.6+매우 50.3) 59.9%, 잘 모름 2.8%. 응답률 2.9%. 같은 주 정당지지도 조사(11/19~20, n=1,010, NESDC 등록번호 17371)는 별도 표본"
     },
     {
       "pollster": "realmeter",
