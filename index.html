@@ -82,28 +82,65 @@
 
   // Cloudflare counts public entries independently of the optional Google tag.
   const cfPreference = preference + ':cloudflare';
-  let cfAllowed = false;
-  try {
-    const prior = localStorage.getItem(cfPreference);
-    cfAllowed = prior === 'yes' || (prior === null && [null, 'yes'].includes(localStorage.getItem(preference)));
-  } catch { /* Do not override an unreadable opt-out. */ }
-  if (cfAllowed) {
-    if (!location.search && !location.hash && window.top === window &&
-        !window.__nalmCounted && !document.prerendering && typeof fetch === 'function') {
-      window.__nalmCounted = true;
-      let visit = 1;
-      try {
-        if (document.referrer && new URL(document.referrer).hostname === location.hostname) visit = 0;
-      } catch {}
-      try {
-        fetch('https://nalm-work-stats.nalm.workers.dev/collect', {
-          method: 'POST', credentials: 'omit', mode: 'cors', redirect: 'error',
-          referrerPolicy: 'no-referrer', keepalive: true, cache: 'no-store',
-          headers: { 'Content-Type': 'text/plain' },
-          body: JSON.stringify({s: 'minsim', v: visit})
-        }).catch(() => {});
-      } catch {}
+  const blocked = globalThis.navigator?.globalPrivacyControl === true || globalThis.navigator?.doNotTrack === '1' ||
+    window.doNotTrack === '1' || globalThis.navigator?.msDoNotTrack === '1';
+  function choice() {
+    if (blocked) return false;
+    try {
+      const value = localStorage.getItem(cfPreference) ?? localStorage.getItem(preference);
+      return value === null || value === 'yes';
+    } catch {
+      return null;
     }
+  }
+  let cfAllowed = choice() === true;
+  // Only use public sharing tags to decide eligibility. Never send or persist them.
+  function publicShare(url) {
+    if (url.username || url.password || (url.hash && url.hash !== '#_=_')) return false;
+    const seen = new Set();
+    for (const [name, value] of url.searchParams) {
+      const key = name.toLowerCase();
+      if (seen.has(key) || !value || value.length > 1024) return false;
+      seen.add(key);
+      if (/^utm_(source|medium|campaign|id|term|content|source_platform|creative_format|marketing_tactic)$/.test(key)) {
+        if (!/^[\p{L}\p{N} ._~-]+$/u.test(value)) return false;
+      } else if (/^(fbclid|igsh|igshid|mibextid|twclid|xmt|si|t)$/.test(key)) {
+        if (!/^[A-Za-z0-9._~+\/-]+={0,2}$/.test(value)) return false;
+      } else if (key === 's') {
+        if (!/^\d{1,3}$/.test(value)) return false;
+      } else if (/^(ref|from|source|share)$/.test(key)) {
+        if (!/^(threads(?:\.net|\.com)?|instagram|ig|facebook|fb|x|twitter|kakao|kakaotalk|kakao_link|kakaolink|카카오톡)$/i.test(value)) return false;
+      } else {
+        return false;
+      }
+    }
+    // X shares may include the s/t pair. A lone t can refer to a private token.
+    return seen.has('s') === seen.has('t');
+  }
+  function count() {
+    if (!choice() || window.top !== window || window.__nalmCounted ||
+        document.prerendering || typeof fetch !== 'function') return;
+    const url = new URL(location.href);
+    if (url.origin !== publicUrl.origin ||
+        url.pathname !== publicUrl.pathname || !publicShare(url)) return;
+    window.__nalmCounted = true;
+    let visit = 1;
+    try {
+      if (document.referrer && new URL(document.referrer).hostname === location.hostname) visit = 0;
+    } catch {}
+    try {
+      fetch('https://nalm-work-stats.nalm.workers.dev/collect', {
+        method: 'POST', credentials: 'omit', mode: 'cors', redirect: 'error',
+        referrerPolicy: 'no-referrer', keepalive: true, cache: 'no-store',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ s: projectId, v: visit })
+      }).catch(() => {});
+    } catch {}
+  }
+  if (document.prerendering) {
+    document.addEventListener?.('prerenderingchange', count, { once: true });
+  } else {
+    count();
   }
 
   const settings = document.createElement('details');
@@ -130,6 +167,10 @@
     } catch { cfStatus.textContent = ' 저장하지 못했습니다. 브라우저의 저장 설정을 확인해 주세요.'; }
   });
   updateCf();
+  if (blocked || choice() === null) {
+    cfToggle.hidden = true;
+    cfStatus.textContent = ' 브라우저 설정에 따라 Cloudflare 통계를 수집하지 않습니다.';
+  }
   settings.append(label, explanation, cfToggle, toggle, cfStatus);
   document.body.append(settings);
 
